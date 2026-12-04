@@ -6,6 +6,7 @@ on:
       - develop
     paths:
       - 'docs/plugins.json'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,17 +19,22 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 1
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
-      - name: Get previous plugins.json
+      - name: Get published plugins.json from gh-pages
         run: |
-          git show HEAD^:docs/plugins.json > old_plugins.json || echo "{}" > old_plugins.json
-          echo "Old plugins.json content:"
+          if git fetch origin gh-pages --depth=1 && git show FETCH_HEAD:docs/plugins.json > old_plugins.json 2>/dev/null; then
+            echo "Loaded published plugins.json from gh-pages."
+          else
+            echo "No existing docs/plugins.json on gh-pages; using empty catalog."
+            echo "{}" > old_plugins.json
+          fi
+          echo "Published plugins.json content:"
           head -n 20 old_plugins.json
 
       - name: Package changed plugins
