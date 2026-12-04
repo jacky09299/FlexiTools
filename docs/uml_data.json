@@ -1,65 +1,46 @@
 {
   "classes": [
     {
-      "id": "SharedState",
-      "name": "SharedState",
-      "file": "shared_state.py",
+      "id": "DummyCanvas",
+      "name": "DummyCanvas",
+      "file": "check_imports.py",
       "type": "class",
       "description": "No description available.",
-      "attributes": [
-        "observers",
-        "splash_log_callback",
-        "log_callback",
-        "variables",
-        "splash_progress_callback"
-      ],
+      "attributes": [],
       "methods": [
         "__init__",
-        "set_log_callback",
-        "set_splash_log_callback",
-        "clear_splash_log_callback",
-        "set_splash_progress_callback",
-        "clear_splash_progress_callback",
-        "update_splash_progress",
-        "_setup_logging",
-        "get",
-        "set",
-        "log",
-        "add_observer",
-        "remove_observer",
-        "notify_observers"
+        "get_tk_widget",
+        "draw",
+        "mpl_connect"
       ],
       "bases": []
     },
     {
-      "id": "DummyModule",
-      "name": "DummyModule",
-      "file": "profile_layout.py",
+      "id": "LocalizationManager",
+      "name": "LocalizationManager",
+      "file": "localization.py",
       "type": "class",
       "description": "No description available.",
-      "attributes": [],
+      "attributes": [
+        "translations",
+        "current_locale",
+        "shared_state",
+        "locale_dir",
+        "modules_dir"
+      ],
       "methods": [
         "__init__",
-        "create_ui"
+        "_on_language_changed",
+        "load_locale",
+        "load_module_locales",
+        "get"
       ],
-      "bases": [
-        "Module"
-      ]
-    },
-    {
-      "id": "MockSys",
-      "name": "MockSys",
-      "file": "update_manager.py",
-      "type": "class",
-      "description": "No description available.",
-      "attributes": [],
-      "methods": [],
       "bases": []
     },
     {
       "id": "update_manager",
       "name": "update_manager",
-      "file": "main.py",
+      "file": "ui.py",
       "type": "class",
       "description": "No description available.",
       "attributes": [],
@@ -96,22 +77,22 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
+        "drag_handle_label",
+        "module_name",
         "title_label",
         "close_button",
-        "resize_start_height",
-        "master",
         "resize_start_width",
-        "shared_state",
-        "maximize_button",
-        "is_maximized",
-        "module_name",
         "title_bar_frame",
-        "resize_start_x",
+        "master",
         "resize_start_y",
+        "resize_start_height",
+        "shared_state",
+        "gui_manager",
         "frame",
+        "maximize_button",
         "resize_handle",
-        "drag_handle_label",
-        "gui_manager"
+        "is_maximized",
+        "resize_start_x"
       ],
       "methods": [
         "__init__",
@@ -135,11 +116,11 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
+        "canvas_parent",
+        "last_calculated_content_height",
         "last_calculated_content_width",
         "current_canvas_width",
-        "modules",
-        "last_calculated_content_height",
-        "canvas_parent"
+        "modules"
       ],
       "methods": [
         "__init__",
@@ -165,64 +146,64 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "resize_mode",
         "dragged_module_name",
-        "controls_frame",
-        "max_btn",
-        "loc_manager",
-        "status_bar",
-        "map_event_handled",
-        "root",
-        "_pre_maximize_layout",
-        "resize_start_y",
-        "language_menu",
-        "modules_menubutton",
-        "drop_target_module_frame_wrapper",
-        "main_layout_manager",
-        "profile_menubutton",
-        "is_module_resizing",
-        "drag_start_x",
-        "profile_menu",
-        "v_scrollbar",
-        "original_dragged_module_relief",
-        "shared_state",
-        "content_frame",
-        "context_menu",
-        "status_label",
-        "drag_start_widget",
-        "main_layout_manager_window_id",
-        "language_menubutton",
-        "min_btn",
-        "root_maxsize_backup",
-        "close_btn",
-        "canvas",
-        "help_menu",
-        "title_label",
-        "ghost_canvas_window_id",
         "window_geometry_before_module_resize",
-        "loaded_modules",
-        "menu_frame",
-        "normal_geometry",
-        "main_frame",
-        "is_maximized",
-        "resize_start_x",
-        "help_menubutton",
-        "ghost_module_frame",
-        "title_bar",
-        "last_preview_target_module_name",
-        "maximized_module_name",
-        "drag_start_y",
-        "window_size_fixed_after_init",
-        "resize_debounce_timer",
-        "hidden_modules",
-        "module_instance_counters",
+        "controls_frame",
+        "modules_menubutton",
+        "original_dragged_module_relief",
         "available_module_classes",
-        "modules_dir",
         "canvas_container",
+        "profile_menu",
+        "drag_start_x",
+        "max_btn",
+        "drop_target_module_frame_wrapper",
+        "canvas",
+        "main_layout_manager_window_id",
+        "ghost_module_frame",
         "settings",
         "saves_dir",
+        "is_module_resizing",
+        "context_menu",
+        "last_preview_target_module_name",
         "resize_debounce_delay",
-        "modules_menu"
+        "root_maxsize_backup",
+        "drag_start_y",
+        "status_label",
+        "modules_menu",
+        "is_maximized",
+        "language_menubutton",
+        "min_btn",
+        "main_frame",
+        "normal_geometry",
+        "map_event_handled",
+        "main_layout_manager",
+        "resize_start_y",
+        "profile_menubutton",
+        "root",
+        "v_scrollbar",
+        "content_frame",
+        "modules_dir",
+        "_pre_maximize_layout",
+        "drag_start_widget",
+        "resize_mode",
+        "help_menubutton",
+        "window_size_fixed_after_init",
+        "ghost_canvas_window_id",
+        "module_instance_counters",
+        "title_label",
+        "maximized_module_name",
+        "hidden_modules",
+        "menu_frame",
+        "loaded_modules",
+        "resize_debounce_timer",
+        "shared_state",
+        "loc_manager",
+        "title_bar",
+        "close_btn",
+        "help_menu",
+        "language_menu",
+        "status_bar",
+        "resize_start_x"
       ],
       "methods": [
         "__init__",
@@ -296,30 +277,15 @@
       "bases": []
     },
     {
-      "id": "DummyCanvas",
-      "name": "DummyCanvas",
-      "file": "check_imports.py",
-      "type": "class",
-      "description": "No description available.",
-      "attributes": [],
-      "methods": [
-        "__init__",
-        "get_tk_widget",
-        "draw",
-        "mpl_connect"
-      ],
-      "bases": []
-    },
-    {
       "id": "StoreManager",
       "name": "StoreManager",
       "file": "store_manager.py",
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "shared_state",
         "modules_dir",
-        "catalog"
+        "catalog",
+        "shared_state"
       ],
       "methods": [
         "__init__",
@@ -331,46 +297,74 @@
       "bases": []
     },
     {
-      "id": "LocalizationManager",
-      "name": "LocalizationManager",
-      "file": "localization.py",
+      "id": "SharedState",
+      "name": "SharedState",
+      "file": "shared_state.py",
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "shared_state",
-        "modules_dir",
-        "current_locale",
-        "locale_dir",
-        "translations"
+        "splash_log_callback",
+        "variables",
+        "observers",
+        "log_callback",
+        "splash_progress_callback"
       ],
       "methods": [
         "__init__",
-        "_on_language_changed",
-        "load_locale",
-        "load_module_locales",
-        "get"
+        "set_log_callback",
+        "set_splash_log_callback",
+        "clear_splash_log_callback",
+        "set_splash_progress_callback",
+        "clear_splash_progress_callback",
+        "update_splash_progress",
+        "_setup_logging",
+        "get",
+        "set",
+        "log",
+        "add_observer",
+        "remove_observer",
+        "notify_observers"
       ],
       "bases": []
+    },
+    {
+      "id": "MockSys",
+      "name": "MockSys",
+      "file": "update_manager.py",
+      "type": "class",
+      "description": "No description available.",
+      "attributes": [],
+      "methods": [],
+      "bases": []
+    },
+    {
+      "id": "DummyModule",
+      "name": "DummyModule",
+      "file": "profile_layout.py",
+      "type": "class",
+      "description": "No description available.",
+      "attributes": [],
+      "methods": [
+        "__init__",
+        "create_ui"
+      ],
+      "bases": [
+        "Module"
+      ]
     }
   ],
   "relationships": [
     {
-      "source": "ModularGUI",
-      "target": "CustomLayoutManager",
-      "type": "composition",
-      "label": "composed-of"
+      "source": "StoreManager",
+      "target": "SharedState",
+      "type": "aggregation",
+      "label": "has-a (arg)"
     },
     {
       "source": "Module",
       "target": "SharedState",
       "type": "aggregation",
       "label": "has-a (arg)"
-    },
-    {
-      "source": "ModularGUI",
-      "target": "SharedState",
-      "type": "aggregation",
-      "label": "has-a (param)"
     },
     {
       "source": "CustomLayoutManager",
@@ -380,18 +374,12 @@
     },
     {
       "source": "ModularGUI",
-      "target": "StoreManager",
-      "type": "dependency",
-      "label": "uses"
+      "target": "CustomLayoutManager",
+      "type": "composition",
+      "label": "composed-of"
     },
     {
       "source": "LocalizationManager",
-      "target": "SharedState",
-      "type": "aggregation",
-      "label": "has-a (arg)"
-    },
-    {
-      "source": "StoreManager",
       "target": "SharedState",
       "type": "aggregation",
       "label": "has-a (arg)"
@@ -401,6 +389,18 @@
       "target": "LocalizationManager",
       "type": "composition",
       "label": "composed-of"
+    },
+    {
+      "source": "ModularGUI",
+      "target": "SharedState",
+      "type": "aggregation",
+      "label": "has-a (param)"
+    },
+    {
+      "source": "ModularGUI",
+      "target": "StoreManager",
+      "type": "dependency",
+      "label": "uses"
     }
   ]
 }
