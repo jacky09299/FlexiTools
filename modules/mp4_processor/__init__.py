@@ -20,6 +20,8 @@ from rembg import remove # For background removal
 import numpy as np # For background removal
 import traceback
 import threading
+import subprocess
+import imageio_ffmpeg
 
 class MP4Processor(Module):
     def __init__(self, parent, shared_state, module_name, gui_manager):
@@ -45,7 +47,8 @@ class MP4Processor(Module):
             "module_mp4_mode_ogg",
             "module_mp4_mode_split",
             "module_mp4_mode_removebg",
-            "module_mp4_mode_merge"
+            "module_mp4_mode_merge",
+            "module_mp4_mode_avi_to_mp4"
         ]
         self.mode_key_map = {
             "Convert to Frames": "module_mp4_mode_frames",
@@ -53,7 +56,8 @@ class MP4Processor(Module):
             "Extract to OGG": "module_mp4_mode_ogg",
             "Split MP4": "module_mp4_mode_split",
             "Remove Background": "module_mp4_mode_removebg",
-            "Merge Media": "module_mp4_mode_merge"
+            "Merge Media": "module_mp4_mode_merge",
+            "AVI to MP4": "module_mp4_mode_avi_to_mp4"
         }
         # Initialize reverse map
         self.reverse_mode_map = {}
@@ -73,16 +77,31 @@ class MP4Processor(Module):
         self.status_text.config(state=tk.DISABLED)
         self.shared_state.log(message, "INFO")
 
+    def _get_current_mode_key(self):
+        selected_mode_display = self.processing_mode_var.get()
+        selected_mode_key = self.reverse_mode_map.get(selected_mode_display)
+        if not selected_mode_key:
+            for k, v in self.mode_key_map.items():
+                if k == selected_mode_display:
+                    selected_mode_key = v
+                    break
+        return selected_mode_key
+
     def _browse_input(self):
         current_input_type = self.input_type_var.get()
+        is_avi_mode = self._get_current_mode_key() == "module_mp4_mode_avi_to_mp4"
         path = ""
         if current_input_type == "file":
-            path = filedialog.askopenfilename(
-                title="Select MP4 File",
-                filetypes=(("MP4 files", "*.mp4"), ("All files", "*.*" ))
-            )
+            if is_avi_mode:
+                title = "Select AVI File"
+                filetypes = (("AVI files", "*.avi"), ("All files", "*.*"))
+            else:
+                title = "Select MP4 File"
+                filetypes = (("MP4 files", "*.mp4"), ("All files", "*.*"))
+            path = filedialog.askopenfilename(title=title, filetypes=filetypes)
         elif current_input_type == "folder":
-            path = filedialog.askdirectory(title="Select Folder Containing MP4 Files")
+            folder_title = "Select Folder Containing AVI Files" if is_avi_mode else "Select Folder Containing MP4 Files"
+            path = filedialog.askdirectory(title=folder_title)
 
         if path:
             self.input_path_var.set(path)
@@ -97,18 +116,7 @@ class MP4Processor(Module):
             self._log_status(f"Output path set to: {path}")
 
     def _on_processing_mode_changed(self, event=None):
-        selected_mode_display = self.processing_mode_var.get()
-
-        # Map display string back to internal key for logic
-        selected_mode_key = self.reverse_mode_map.get(selected_mode_display)
-
-        # Fallback logic if mapping fails (e.g. initialization)
-        if not selected_mode_key:
-             # Try to find key by checking if selected_mode matches any default English string
-             for k, v in self.mode_key_map.items():
-                 if k == selected_mode_display:
-                     selected_mode_key = v
-                     break
+        selected_mode_key = self._get_current_mode_key()
 
         for widget in self.dynamic_options_frame.winfo_children():
             widget.pack_forget()
@@ -317,6 +325,54 @@ class MP4Processor(Module):
         finally:
             if audio_clip: audio_clip.close()
             if video_clip: video_clip.close()
+
+    def _process_avi_to_mp4(self, video_path, output_dir):
+        """Convert an AVI video file to an MP4 file using bundled ffmpeg."""
+        self._log_status_safe(f"Starting 'AVI to MP4' for: {video_path}")
+        video_filename_no_ext = os.path.splitext(os.path.basename(video_path))[0]
+        output_mp4_path = os.path.join(output_dir, f"{video_filename_no_ext}.mp4")
+        if os.path.abspath(video_path) == os.path.abspath(output_mp4_path):
+            output_mp4_path = os.path.join(output_dir, f"{video_filename_no_ext}_converted.mp4")
+
+        try:
+            ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+            cmd = [
+                ffmpeg_exe,
+                "-y",
+                "-i", video_path,
+                "-c:v", "libx264",
+                "-pix_fmt", "yuv420p",
+                "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",
+                "-c:a", "aac",
+                "-movflags", "+faststart",
+                output_mp4_path,
+            ]
+            run_kwargs = {
+                "stdout": subprocess.PIPE,
+                "stderr": subprocess.PIPE,
+                "text": True,
+                "encoding": "utf-8",
+                "errors": "replace",
+            }
+            if os.name == "nt":
+                run_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+            result = subprocess.run(cmd, **run_kwargs)
+            if result.returncode == 0 and os.path.exists(output_mp4_path):
+                self._log_status_safe(f"Successfully converted AVI to MP4: {output_mp4_path}")
+                return True
+
+            stderr_tail = "\n".join(result.stderr.strip().splitlines()[-5:]) if result.stderr else "Unknown ffmpeg error"
+            self._log_status_safe(f"Error converting AVI to MP4 (exit code {result.returncode}): {stderr_tail}")
+            if os.path.exists(output_mp4_path):
+                try:
+                    os.remove(output_mp4_path)
+                except Exception:
+                    pass
+            return False
+        except Exception as e:
+            self._log_status_safe(f"Error during AVI to MP4 conversion: {e}")
+            return False
 
     def _process_remove_background(self, video_path, output_dir):
         self._log_status_safe(f"Starting 'Remove Background' for: {video_path}")
@@ -686,7 +742,7 @@ class MP4Processor(Module):
 
             # Get internal key for mode
             mode_display = self.processing_mode_var.get()
-            mode = self.reverse_mode_map.get(mode_display, self.mode_key_map.get("Convert to Frames"))
+            mode = self._get_current_mode_key() or self.mode_key_map.get("Convert to Frames")
 
             if not output_dir:
                 self._log_status_safe("Error: Output directory must be selected.")
@@ -744,9 +800,14 @@ class MP4Processor(Module):
                 files_to_process.append(input_val)
             else:
                 if os.path.isdir(input_val):
-                    files_to_process.extend([os.path.join(input_val, i) for i in os.listdir(input_val) if i.lower().endswith(".mp4")])
+                    target_ext = ".avi" if mode == "module_mp4_mode_avi_to_mp4" else ".mp4"
+                    files_to_process.extend(
+                        os.path.join(input_val, i)
+                        for i in sorted(os.listdir(input_val))
+                        if i.lower().endswith(target_ext)
+                    )
                     if not files_to_process:
-                        self._log_status_safe(f"No MP4 files found in folder: {input_val}")
+                        self._log_status_safe(f"No {target_ext[1:].upper()} files found in folder: {input_val}")
                         return
                 else:
                     self._log_status_safe(f"Error: Input folder not found: {input_val}")
@@ -766,6 +827,8 @@ class MP4Processor(Module):
                     current_file_success = self._process_remove_background(video_path, output_dir)
                 elif mode == "module_mp4_mode_split":
                     current_file_success = self._process_split_mp4(video_path, output_dir, self.split_points_text.get("1.0", tk.END).strip(), self.segments_to_save_var.get())
+                elif mode == "module_mp4_mode_avi_to_mp4":
+                    current_file_success = self._process_avi_to_mp4(video_path, output_dir)
                 else:
                     self._log_status_safe(f"Error: Unknown processing mode: {mode}")
                     current_file_success = False

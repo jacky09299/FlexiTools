@@ -16,6 +16,7 @@
     "module_mp4_mode_split": "Diviser MP4",
     "module_mp4_mode_removebg": "Supprimer l'arrière-plan",
     "module_mp4_mode_merge": "Fusionner les médias",
+    "module_mp4_mode_avi_to_mp4": "Convertir AVI en MP4",
     "module_mp4_lbl_fps": "FPS cible:",
     "module_mp4_chk_removebg": "Supprimer l'arrière-plan",
     "module_mp4_lbl_split_points": "Points de division (ex. 0:10-0:20):",

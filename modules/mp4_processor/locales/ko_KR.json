@@ -16,6 +16,7 @@
     "module_mp4_mode_split": "MP4 분할",
     "module_mp4_mode_removebg": "배경 제거",
     "module_mp4_mode_merge": "미디어 병합",
+    "module_mp4_mode_avi_to_mp4": "AVI를 MP4로 변환",
     "module_mp4_lbl_fps": "목표 FPS:",
     "module_mp4_chk_removebg": "배경 제거",
     "module_mp4_lbl_split_points": "분할 지점 (예: 0:10-0:20):",

@@ -16,6 +16,7 @@
     "module_mp4_mode_split": "Split MP4",
     "module_mp4_mode_removebg": "Remove Background",
     "module_mp4_mode_merge": "Merge Media",
+    "module_mp4_mode_avi_to_mp4": "AVI to MP4",
     "module_mp4_lbl_fps": "Target FPS:",
     "module_mp4_chk_removebg": "Remove Background",
     "module_mp4_lbl_split_points": "Split Points (e.g., 0:10-0:20):",

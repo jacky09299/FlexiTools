@@ -16,6 +16,7 @@
     "module_mp4_mode_split": "Dividir MP4",
     "module_mp4_mode_removebg": "Eliminar fondo",
     "module_mp4_mode_merge": "Unir medios",
+    "module_mp4_mode_avi_to_mp4": "Convertir AVI a MP4",
     "module_mp4_lbl_fps": "FPS objetivo:",
     "module_mp4_chk_removebg": "Eliminar fondo",
     "module_mp4_lbl_split_points": "Puntos de división (ej. 0:10-0:20):",

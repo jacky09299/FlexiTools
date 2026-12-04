@@ -16,6 +16,7 @@
     "module_mp4_mode_split": "MP4 を分割",
     "module_mp4_mode_removebg": "背景を削除",
     "module_mp4_mode_merge": "メディアを結合",
+    "module_mp4_mode_avi_to_mp4": "AVI から MP4 に変換",
     "module_mp4_lbl_fps": "ターゲット FPS:",
     "module_mp4_chk_removebg": "背景を削除",
     "module_mp4_lbl_split_points": "分割ポイント (例 0:10-0:20):",

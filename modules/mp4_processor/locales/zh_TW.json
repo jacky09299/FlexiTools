@@ -16,6 +16,7 @@
     "module_mp4_mode_split": "分割 MP4",
     "module_mp4_mode_removebg": "影片去背",
     "module_mp4_mode_merge": "合併媒體",
+    "module_mp4_mode_avi_to_mp4": "AVI 轉 MP4",
     "module_mp4_lbl_fps": "目標 FPS:",
     "module_mp4_chk_removebg": "去背",
     "module_mp4_lbl_split_points": "分割點 (例如 0:10-0:20):",
