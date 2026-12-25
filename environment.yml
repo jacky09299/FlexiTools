@@ -75,7 +75,7 @@ dependencies:
       - pywin32-ctypes==0.2.3
       - referencing==0.36.2
       - rembg==2.0.61
-      - reportlab==3.5.68
+      - reportlab==4.4.4
       - requests==2.32.4
       - rpds-py==0.26.0
       - scikit-image==0.24.0
