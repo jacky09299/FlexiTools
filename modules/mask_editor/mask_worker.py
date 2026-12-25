@@ -5,6 +5,7 @@ Tkinter or the main FlexiTools application module.
 """
 
 from multiprocessing import get_context
+import sys
 
 
 def export_worker(sender, operation, args, kwargs):
@@ -21,6 +22,13 @@ def export_worker(sender, operation, args, kwargs):
 
 
 def run_export_job(events, operation, *args, **kwargs):
+    # Frozen PyInstaller builds do not inherit runtime sys.path entries for
+    # dynamically loaded plugins into spawned child processes.
+    if getattr(sys, "frozen", False):
+        def progress(message, completed=None, total=None):
+            events.put((message, completed, total))
+        return operation(*args, **kwargs, progress=progress)
+
     # gdstk can hold the GIL while making a large GDS call. Keep those calls
     # outside the Tk process and drain progress even after the window closes.
     context = get_context("spawn")

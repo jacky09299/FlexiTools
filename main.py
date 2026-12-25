@@ -57,6 +57,8 @@ from ui import ModularGUI, Module
 # Module class is defined and used within ui.py, no need to import it directly in main.py
 
 if __name__ == "__main__":
+    import multiprocessing
+    multiprocessing.freeze_support()
     import sys
     if '__main__' in sys.modules:
         sys.modules['main'] = sys.modules['__main__']

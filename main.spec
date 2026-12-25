@@ -10,6 +10,11 @@ cv2_hiddenimports = collect_submodules('cv2')
 cv2_datas = collect_data_files('cv2', include_py_files=True)
 cv2_binaries = collect_dynamic_libs('cv2')
 
+# gdstk (used by dynamically loaded modules/mask_editor)
+gdstk_hiddenimports = collect_submodules('gdstk')
+gdstk_datas = collect_data_files('gdstk')
+gdstk_binaries = collect_dynamic_libs('gdstk')
+
 block_cipher = None
 
 # OS specific binaries and datas
@@ -56,6 +61,7 @@ a = Analysis(
     binaries=os_binaries + [
         # OpenCV .pyd/.dll
         *cv2_binaries,
+        *gdstk_binaries,
     ],
     datas=os_datas + [
         ('LICENSE', '.'),
@@ -68,10 +74,14 @@ a = Analysis(
         ('dependencies/pyroomacoustics', 'pyroomacoustics'),
         # OpenCV 資料
         *cv2_datas,
+        *gdstk_datas,
     ],
     hiddenimports=[
         # OpenCV 隱藏模組
         *cv2_hiddenimports,
+        # gdstk 隱藏模組 (mask_editor)
+        'gdstk',
+        *gdstk_hiddenimports,
 
         # GUI 與 tkinter 模組
         'tkinter',
