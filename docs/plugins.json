@@ -472,6 +472,19 @@
           "url": "https://jacky09299.github.io/FlexiTools/plugins/latex_viewer/latex_viewer_1.1.0.zip"
         }
       ]
+    },
+    {
+      "id": "mask_editor",
+      "title": "GDS Mask Editor",
+      "description": "Arrange die GDS files on a mask, calibrate grids, check collisions/streets, and export GDS, vector PDF, and placement PNG bundles.",
+      "author": "李紘宇",
+      "latest_version": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://jacky09299.github.io/FlexiTools/plugins/mask_editor/mask_editor_1.0.0.zip"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "name": "mask_editor",
+  "version": "1.0.0",
+  "title": "GDS Mask Editor",
+  "description": "Arrange die GDS files on a mask, calibrate grids, check collisions/streets, and export GDS, vector PDF, and placement PNG bundles.",
+  "author": "李紘宇"
+}
