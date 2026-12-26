@@ -17,6 +17,7 @@ LICENSE_DIR_MAP = {
     'GPLv2': 'GPL_LICENSE',
     'GPL-3.0': 'GPL_LICENSE',
     'MPL-2.0': 'MPL2.0_LICENSE',
+    'BSL-1.0': 'BSL_LICENSE',
     'PSF': 'PSF_LICENSE',
     'Unlicense': 'Unlicense_LICENSE', # Need to create if not exists
 }
@@ -27,7 +28,10 @@ PACKAGES_TO_FETCH = {
     'tomli': 'MIT',
     'yt-dlp': 'Unlicense',
     'pyinstaller': 'GPL-2.0',
-    'pyinstaller-hooks-contrib': 'Apache-2.0'
+    'pyinstaller-hooks-contrib': 'Apache-2.0',
+    'gdstk': 'BSL-1.0',
+    'qhull': 'BSD-3-Clause',
+    'pyreadline3': 'BSD-3-Clause',
 }
 
 def main():
@@ -68,7 +72,10 @@ def main():
             'tomli': 'https://raw.githubusercontent.com/hukkin/tomli/master/LICENSE',
             'yt-dlp': 'https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/LICENSE',
             'pyinstaller': 'https://raw.githubusercontent.com/pyinstaller/pyinstaller/develop/COPYING.txt',
-            'pyinstaller-hooks-contrib': 'https://raw.githubusercontent.com/pyinstaller/pyinstaller-hooks-contrib/master/LICENSE'
+            'pyinstaller-hooks-contrib': 'https://raw.githubusercontent.com/pyinstaller/pyinstaller-hooks-contrib/master/LICENSE',
+            'gdstk': 'https://raw.githubusercontent.com/heitzmann/gdstk/master/LICENSE',
+            'qhull': 'https://raw.githubusercontent.com/qhull/qhull/master/COPYING.txt',
+            'pyreadline3': 'https://raw.githubusercontent.com/pyreadline3/pyreadline3/master/LICENSE.md',
         }
 
         url = license_urls.get(pkg)
