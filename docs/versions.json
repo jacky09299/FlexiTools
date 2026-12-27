@@ -1,5 +1,12 @@
 [ 
   {
+    "version": "v2.4.1",
+    "date": "2026-12-26",
+    "changelog": [
+      "新增gds套件，使gds模組可執行"
+    ]
+  },
+  {
     "version": "v2.4.0",
     "date": "2026-11-06",
     "changelog": [
