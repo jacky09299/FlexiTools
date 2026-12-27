@@ -37,10 +37,10 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "modules_dir",
-        "locale_dir",
-        "translations",
         "current_locale",
+        "modules_dir",
+        "translations",
+        "locale_dir",
         "shared_state"
       ],
       "methods": [
@@ -107,22 +107,22 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "maximize_button",
-        "title_label",
-        "resize_start_width",
-        "resize_start_x",
-        "frame",
-        "resize_start_y",
-        "close_button",
-        "is_maximized",
-        "title_bar_frame",
-        "resize_handle",
-        "resize_start_height",
         "module_name",
-        "shared_state",
         "drag_handle_label",
+        "resize_start_width",
         "master",
-        "gui_manager"
+        "resize_handle",
+        "is_maximized",
+        "resize_start_y",
+        "title_bar_frame",
+        "title_label",
+        "resize_start_x",
+        "resize_start_height",
+        "close_button",
+        "shared_state",
+        "maximize_button",
+        "gui_manager",
+        "frame"
       ],
       "methods": [
         "__init__",
@@ -146,11 +146,11 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "canvas_parent",
-        "current_canvas_width",
-        "modules",
         "last_calculated_content_height",
-        "last_calculated_content_width"
+        "modules",
+        "last_calculated_content_width",
+        "canvas_parent",
+        "current_canvas_width"
       ],
       "methods": [
         "__init__",
@@ -176,64 +176,64 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "maximized_module_name",
-        "resize_debounce_delay",
-        "settings",
-        "content_frame",
+        "is_module_resizing",
+        "is_maximized",
+        "modules_menu",
         "main_frame",
-        "status_bar",
-        "drag_start_y",
-        "ghost_module_frame",
-        "root_maxsize_backup",
-        "ghost_canvas_window_id",
-        "main_layout_manager",
         "hidden_modules",
+        "help_menubutton",
         "last_preview_target_module_name",
-        "profile_menubutton",
-        "canvas_container",
+        "max_btn",
+        "modules_menubutton",
         "available_module_classes",
-        "title_label",
+        "close_btn",
+        "settings",
+        "ghost_canvas_window_id",
+        "drag_start_x",
+        "help_menu",
+        "drag_start_widget",
         "dragged_module_name",
         "resize_start_y",
-        "resize_mode",
-        "map_event_handled",
-        "_pre_maximize_layout",
-        "drag_start_widget",
-        "drop_target_module_frame_wrapper",
-        "modules_menubutton",
-        "status_label",
-        "drag_start_x",
-        "modules_menu",
-        "resize_debounce_timer",
-        "close_btn",
-        "menu_frame",
-        "is_maximized",
+        "canvas_container",
+        "maximized_module_name",
+        "drag_start_y",
         "title_bar",
-        "window_size_fixed_after_init",
+        "status_label",
+        "main_layout_manager_window_id",
+        "resize_start_x",
         "original_dragged_module_relief",
-        "min_btn",
-        "help_menu",
+        "window_geometry_before_module_resize",
+        "drop_target_module_frame_wrapper",
+        "context_menu",
+        "loc_manager",
+        "content_frame",
+        "controls_frame",
+        "profile_menubutton",
+        "root_maxsize_backup",
+        "profile_menu",
+        "resize_debounce_timer",
+        "status_bar",
+        "module_instance_counters",
+        "resize_mode",
+        "_pre_maximize_layout",
+        "language_menu",
+        "modules_dir",
+        "menu_frame",
+        "ghost_module_frame",
+        "main_layout_manager",
         "loaded_modules",
         "language_menubutton",
-        "is_module_resizing",
-        "profile_menu",
-        "module_instance_counters",
-        "saves_dir",
-        "max_btn",
-        "language_menu",
-        "normal_geometry",
-        "controls_frame",
-        "resize_start_x",
-        "modules_dir",
-        "help_menubutton",
+        "title_label",
         "canvas",
-        "main_layout_manager_window_id",
-        "window_geometry_before_module_resize",
-        "loc_manager",
-        "shared_state",
+        "min_btn",
+        "resize_debounce_delay",
+        "window_size_fixed_after_init",
+        "map_event_handled",
         "root",
+        "saves_dir",
+        "shared_state",
         "v_scrollbar",
-        "context_menu"
+        "normal_geometry"
       ],
       "methods": [
         "__init__",
@@ -328,10 +328,10 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "observers",
-        "splash_progress_callback",
-        "splash_log_callback",
         "log_callback",
+        "splash_progress_callback",
+        "observers",
+        "splash_log_callback",
         "variables"
       ],
       "methods": [
@@ -355,34 +355,22 @@
   ],
   "relationships": [
     {
-      "source": "ModularGUI",
-      "target": "SharedState",
-      "type": "aggregation",
-      "label": "has-a (param)"
-    },
-    {
-      "source": "ModularGUI",
-      "target": "CustomLayoutManager",
-      "type": "composition",
-      "label": "composed-of"
-    },
-    {
-      "source": "ModularGUI",
-      "target": "LocalizationManager",
-      "type": "composition",
-      "label": "composed-of"
-    },
-    {
-      "source": "StoreManager",
-      "target": "SharedState",
-      "type": "aggregation",
-      "label": "has-a (arg)"
-    },
-    {
       "source": "Module",
       "target": "SharedState",
       "type": "aggregation",
       "label": "has-a (arg)"
+    },
+    {
+      "source": "CustomLayoutManager",
+      "target": "AnimatedCanvas",
+      "type": "inheritance",
+      "label": "extends"
+    },
+    {
+      "source": "ModularGUI",
+      "target": "SharedState",
+      "type": "aggregation",
+      "label": "has-a (param)"
     },
     {
       "source": "ModularGUI",
@@ -397,10 +385,22 @@
       "label": "has-a (arg)"
     },
     {
-      "source": "CustomLayoutManager",
-      "target": "AnimatedCanvas",
-      "type": "inheritance",
-      "label": "extends"
+      "source": "ModularGUI",
+      "target": "LocalizationManager",
+      "type": "composition",
+      "label": "composed-of"
+    },
+    {
+      "source": "ModularGUI",
+      "target": "CustomLayoutManager",
+      "type": "composition",
+      "label": "composed-of"
+    },
+    {
+      "source": "StoreManager",
+      "target": "SharedState",
+      "type": "aggregation",
+      "label": "has-a (arg)"
     }
   ]
 }
