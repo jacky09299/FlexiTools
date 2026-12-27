@@ -393,6 +393,19 @@
       ]
     },
     {
+      "id": "gds_to_png",
+      "title": "GDS to PNG Converter",
+      "description": "Convert GDSII layout files to PNG images with configurable resolution, padding, and max pixel auto-scaling.",
+      "author": "李紘宇",
+      "latest_version": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://jacky09299.github.io/FlexiTools/plugins/Fitter/gds_to_png.zip"
+        }
+      ]
+    },
+    {
       "id": "browser",
       "title": "Browser",
       "description": "The browser module.",
