@@ -1,18 +1,33 @@
 {
   "classes": [
     {
-      "id": "DummyCanvas",
-      "name": "DummyCanvas",
-      "file": "check_imports.py",
+      "id": "StoreManager",
+      "name": "StoreManager",
+      "file": "store_manager.py",
+      "type": "class",
+      "description": "No description available.",
+      "attributes": [
+        "shared_state",
+        "catalog",
+        "modules_dir"
+      ],
+      "methods": [
+        "__init__",
+        "fetch_catalog",
+        "get_installed_modules_info",
+        "install_plugin",
+        "uninstall_plugin"
+      ],
+      "bases": []
+    },
+    {
+      "id": "MockSys",
+      "name": "MockSys",
+      "file": "update_manager.py",
       "type": "class",
       "description": "No description available.",
       "attributes": [],
-      "methods": [
-        "__init__",
-        "get_tk_widget",
-        "draw",
-        "mpl_connect"
-      ],
+      "methods": [],
       "bases": []
     },
     {
@@ -22,11 +37,11 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
+        "modules_dir",
+        "locale_dir",
         "translations",
         "current_locale",
-        "shared_state",
-        "locale_dir",
-        "modules_dir"
+        "shared_state"
       ],
       "methods": [
         "__init__",
@@ -38,9 +53,24 @@
       "bases": []
     },
     {
+      "id": "DummyModule",
+      "name": "DummyModule",
+      "file": "profile_layout.py",
+      "type": "class",
+      "description": "No description available.",
+      "attributes": [],
+      "methods": [
+        "__init__",
+        "create_ui"
+      ],
+      "bases": [
+        "Module"
+      ]
+    },
+    {
       "id": "update_manager",
       "name": "update_manager",
-      "file": "ui.py",
+      "file": "main.py",
       "type": "class",
       "description": "No description available.",
       "attributes": [],
@@ -77,22 +107,22 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "drag_handle_label",
-        "module_name",
-        "title_label",
-        "close_button",
-        "resize_start_width",
-        "title_bar_frame",
-        "master",
-        "resize_start_y",
-        "resize_start_height",
-        "shared_state",
-        "gui_manager",
-        "frame",
         "maximize_button",
-        "resize_handle",
+        "title_label",
+        "resize_start_width",
+        "resize_start_x",
+        "frame",
+        "resize_start_y",
+        "close_button",
         "is_maximized",
-        "resize_start_x"
+        "title_bar_frame",
+        "resize_handle",
+        "resize_start_height",
+        "module_name",
+        "shared_state",
+        "drag_handle_label",
+        "master",
+        "gui_manager"
       ],
       "methods": [
         "__init__",
@@ -117,10 +147,10 @@
       "description": "No description available.",
       "attributes": [
         "canvas_parent",
-        "last_calculated_content_height",
-        "last_calculated_content_width",
         "current_canvas_width",
-        "modules"
+        "modules",
+        "last_calculated_content_height",
+        "last_calculated_content_width"
       ],
       "methods": [
         "__init__",
@@ -146,64 +176,64 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "dragged_module_name",
-        "window_geometry_before_module_resize",
-        "controls_frame",
-        "modules_menubutton",
-        "original_dragged_module_relief",
-        "available_module_classes",
-        "canvas_container",
-        "profile_menu",
-        "drag_start_x",
-        "max_btn",
-        "drop_target_module_frame_wrapper",
-        "canvas",
-        "main_layout_manager_window_id",
-        "ghost_module_frame",
-        "settings",
-        "saves_dir",
-        "is_module_resizing",
-        "context_menu",
-        "last_preview_target_module_name",
+        "maximized_module_name",
         "resize_debounce_delay",
-        "root_maxsize_backup",
-        "drag_start_y",
-        "status_label",
-        "modules_menu",
-        "is_maximized",
-        "language_menubutton",
-        "min_btn",
-        "main_frame",
-        "normal_geometry",
-        "map_event_handled",
-        "main_layout_manager",
-        "resize_start_y",
-        "profile_menubutton",
-        "root",
-        "v_scrollbar",
+        "settings",
         "content_frame",
-        "modules_dir",
+        "main_frame",
+        "status_bar",
+        "drag_start_y",
+        "ghost_module_frame",
+        "root_maxsize_backup",
+        "ghost_canvas_window_id",
+        "main_layout_manager",
+        "hidden_modules",
+        "last_preview_target_module_name",
+        "profile_menubutton",
+        "canvas_container",
+        "available_module_classes",
+        "title_label",
+        "dragged_module_name",
+        "resize_start_y",
+        "resize_mode",
+        "map_event_handled",
         "_pre_maximize_layout",
         "drag_start_widget",
-        "resize_mode",
-        "help_menubutton",
-        "window_size_fixed_after_init",
-        "ghost_canvas_window_id",
-        "module_instance_counters",
-        "title_label",
-        "maximized_module_name",
-        "hidden_modules",
-        "menu_frame",
-        "loaded_modules",
+        "drop_target_module_frame_wrapper",
+        "modules_menubutton",
+        "status_label",
+        "drag_start_x",
+        "modules_menu",
         "resize_debounce_timer",
-        "shared_state",
-        "loc_manager",
-        "title_bar",
         "close_btn",
+        "menu_frame",
+        "is_maximized",
+        "title_bar",
+        "window_size_fixed_after_init",
+        "original_dragged_module_relief",
+        "min_btn",
         "help_menu",
+        "loaded_modules",
+        "language_menubutton",
+        "is_module_resizing",
+        "profile_menu",
+        "module_instance_counters",
+        "saves_dir",
+        "max_btn",
         "language_menu",
-        "status_bar",
-        "resize_start_x"
+        "normal_geometry",
+        "controls_frame",
+        "resize_start_x",
+        "modules_dir",
+        "help_menubutton",
+        "canvas",
+        "main_layout_manager_window_id",
+        "window_geometry_before_module_resize",
+        "loc_manager",
+        "shared_state",
+        "root",
+        "v_scrollbar",
+        "context_menu"
       ],
       "methods": [
         "__init__",
@@ -277,22 +307,17 @@
       "bases": []
     },
     {
-      "id": "StoreManager",
-      "name": "StoreManager",
-      "file": "store_manager.py",
+      "id": "DummyCanvas",
+      "name": "DummyCanvas",
+      "file": "check_imports.py",
       "type": "class",
       "description": "No description available.",
-      "attributes": [
-        "modules_dir",
-        "catalog",
-        "shared_state"
-      ],
+      "attributes": [],
       "methods": [
         "__init__",
-        "fetch_catalog",
-        "get_installed_modules_info",
-        "install_plugin",
-        "uninstall_plugin"
+        "get_tk_widget",
+        "draw",
+        "mpl_connect"
       ],
       "bases": []
     },
@@ -303,11 +328,11 @@
       "type": "class",
       "description": "No description available.",
       "attributes": [
-        "splash_log_callback",
-        "variables",
         "observers",
+        "splash_progress_callback",
+        "splash_log_callback",
         "log_callback",
-        "splash_progress_callback"
+        "variables"
       ],
       "methods": [
         "__init__",
@@ -326,34 +351,27 @@
         "notify_observers"
       ],
       "bases": []
-    },
-    {
-      "id": "MockSys",
-      "name": "MockSys",
-      "file": "update_manager.py",
-      "type": "class",
-      "description": "No description available.",
-      "attributes": [],
-      "methods": [],
-      "bases": []
-    },
-    {
-      "id": "DummyModule",
-      "name": "DummyModule",
-      "file": "profile_layout.py",
-      "type": "class",
-      "description": "No description available.",
-      "attributes": [],
-      "methods": [
-        "__init__",
-        "create_ui"
-      ],
-      "bases": [
-        "Module"
-      ]
     }
   ],
   "relationships": [
+    {
+      "source": "ModularGUI",
+      "target": "SharedState",
+      "type": "aggregation",
+      "label": "has-a (param)"
+    },
+    {
+      "source": "ModularGUI",
+      "target": "CustomLayoutManager",
+      "type": "composition",
+      "label": "composed-of"
+    },
+    {
+      "source": "ModularGUI",
+      "target": "LocalizationManager",
+      "type": "composition",
+      "label": "composed-of"
+    },
     {
       "source": "StoreManager",
       "target": "SharedState",
@@ -367,16 +385,10 @@
       "label": "has-a (arg)"
     },
     {
-      "source": "CustomLayoutManager",
-      "target": "AnimatedCanvas",
-      "type": "inheritance",
-      "label": "extends"
-    },
-    {
       "source": "ModularGUI",
-      "target": "CustomLayoutManager",
-      "type": "composition",
-      "label": "composed-of"
+      "target": "StoreManager",
+      "type": "dependency",
+      "label": "uses"
     },
     {
       "source": "LocalizationManager",
@@ -385,22 +397,10 @@
       "label": "has-a (arg)"
     },
     {
-      "source": "ModularGUI",
-      "target": "LocalizationManager",
-      "type": "composition",
-      "label": "composed-of"
-    },
-    {
-      "source": "ModularGUI",
-      "target": "SharedState",
-      "type": "aggregation",
-      "label": "has-a (param)"
-    },
-    {
-      "source": "ModularGUI",
-      "target": "StoreManager",
-      "type": "dependency",
-      "label": "uses"
+      "source": "CustomLayoutManager",
+      "target": "AnimatedCanvas",
+      "type": "inheritance",
+      "label": "extends"
     }
   ]
 }
