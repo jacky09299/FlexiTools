@@ -1,0 +1,7 @@
+{
+  "name": "gds_to_png",
+  "version": "1.1.0",
+  "title": "GDS to PNG Converter",
+  "description": "Convert GDSII layout files to PNG images with configurable resolution, padding, and max pixel auto-scaling.",
+  "author": "李紘宇"
+}
